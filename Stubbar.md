@@ -10,8 +10,8 @@ Webcert innehåller en rad stubbar som simulerar externa tjänster som Webcert n
 |Mail|wc-mail-stub|Webcert|
 |Loggtjänsten (PDL-loggning)|wc-loggtjanst-stub|Log-sender|
 |Status update (VAS)|wc-notificationsender-stub|Notification-sender|
-|Simulera mottagning av FK| it-fk-stub|
-|Simulera mottagning av TS| it-ts-stub|
+|Simulera mottagning av FK| it-fk-stub| Intygstjänsten/Webcert|
+|Simulera mottagning av TS| it-ts-stub| Intygstjänsten/Webcert|
 Samtliga stubbar är aktiva när Webcert körs i Maven Jetty med profilerna `dev` eller `wc-all-stubs`. Alla stubbar kan också aktiveras individuellt genom att ange deras profilnamn som argument.
 
 För att aktivera alla stubbar:
