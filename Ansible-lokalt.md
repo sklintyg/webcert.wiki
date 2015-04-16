@@ -19,7 +19,9 @@ Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla V
      end
      
 Starta den virtuella maskinen genom att skriva
+
     vagrant up
+
 i kommandoraden. Någon gång under första bootningen frågar den efter vilket nätverksinterface man vill binda till. Jag har valt den vanliga trådlösa nätverksadaptern. För att ansible-skripten ska fungera senare behöver målmaskinen ha internet-access så den kan hämta grejer via apt/yum etc.
 
 Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in din publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i ~/.ssh/mykey.pub och klistrade in i serverns ~/.ssh/authorized_keys
