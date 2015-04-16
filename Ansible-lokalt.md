@@ -65,4 +65,17 @@ Skapa enkel hosts-fil, vi kan döpa den till 'hosts-dev' för enkelhetens skull.
     [tomcat]
     webcert-test ansible_ssh_host=192.168.0.198 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
 
-Ovanstående deklarerar en grupp benämnd 'tomcat' och under denna en målmiljö benämnd 'webcert-test'. På samma rad följer sedan ett antal mer eller mindre självbeskrivande properties där man naturligtvis skall ange sin egen målmiljös IP-adress och sökväg till privat ssh nyckel.
+Ovanstående deklarerar en grupp benämnd 'tomcat' och under denna en målmiljö benämnd 'webcert-test'. På samma rad följer sedan ett antal mer eller mindre självbeskrivande properties där man naturligtvis skall ange sin egen målmiljös IP-adress och sökväg till sin privata ssh-nyckel.
+
+#### Pinga miljön
+Nu är det äntligen dags att testa. Gå till katalogen där du skapade din hosts_dev fil (%INTYG_HOME%/tools/ansible) och skriv följande:
+
+    ansible tomcat -m ping -i hosts_dev
+
+Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 'tomcat' och exekvera modulen (-m) 'ping' utifrån Inventory-listan i hosts-filen 'hosts_dev'. Om allt går bra så kommer ett svar:
+
+    webcert-test | success >> {
+        "changed": false, 
+        "ping": "pong"
+    }
+
