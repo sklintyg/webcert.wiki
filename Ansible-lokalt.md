@@ -79,3 +79,16 @@ Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 
         "ping": "pong"
     }
 
+Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljön.
+
+    ansible tomcat -a "ls -la" -i hosts_dev 
+        
+    webcert-test | success | rc=0 >>
+    total 40
+    drwxr-xr-x 5 vagrant vagrant 4096 Apr 15 14:53 .
+    drwxr-xr-x 4 root    root    4096 Apr 15 12:48 ..
+    drwxrwxr-x 3 vagrant vagrant 4096 Apr 15 14:53 .ansible
+    -rw------- 1 vagrant vagrant  207 Apr 16 06:58 .bash_history
+    -rw-r--r-- 1 vagrant vagrant  220 Apr  9  2014 .bash_logout
+    ... (osv)
+
