@@ -92,3 +92,13 @@ Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppn
     -rw-r--r-- 1 vagrant vagrant  220 Apr  9  2014 .bash_logout
     ... (osv)
 
+
+## Användning av 'dev' ansible environment konfiguration
+(_'dev' i denna kontext skall ej förväxlas med Spring profiles som vi exempelvis sätter mha -Dspring.profiles-active_)
+
+#### Search & replace placeholders
+The 'dev' ansible environment files uses placeholder strings meant to be replaced with values for the specific developer's environment.
+
+- %%%DEV-IP%%%
+- %%%DEV-USERNAME%%%
+- %%%DEV-PRIV-KEY%%%
