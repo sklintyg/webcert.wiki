@@ -79,7 +79,7 @@ Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 
         "ping": "pong"
     }
 
-Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljön.
+Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden (-a "kommando") i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljön.
 
     ansible tomcat -a "ls -la" -i hosts_dev 
         
