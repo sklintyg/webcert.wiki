@@ -97,8 +97,12 @@ Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppn
 (_'dev' i denna kontext skall ej förväxlas med Spring profiles som vi exempelvis sätter mha -Dspring.profiles-active_)
 
 #### Search & replace placeholders
-The 'dev' ansible environment files uses placeholder strings meant to be replaced with values for the specific developer's environment.
+Miljöprofilen 'dev' för våra ansible-filer använder sig av placeholders för att enkelt kunna ange IP, användarnamn etc genom global search&replace.
 
 - %%%DEV-IP%%%
+     - IP-nummer till målmiljö. 192.168.x.x
 - %%%DEV-USERNAME%%%
+     - Användarnamn till målmiljön. Ex 'vagrant'
 - %%%DEV-PRIV-KEY%%%
+     - Namn på privat ssh-nyckel i din .ssh-mapp.
+
