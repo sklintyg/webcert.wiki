@@ -1,5 +1,7 @@
 # Komma igång med ansible på egen virtuell maskin
 
+**OBS! Denna guide behöver fixas till lite då ansible-baseserad provisionering och deployment av samtliga applikationer mot en fysisk server inte är görbart. Guiden skall anpassas för att beskriva provisionering av en enskild applikation mot en viss server.**
+
 ### Grundförutsättningar
 
 + Ansible installerat
