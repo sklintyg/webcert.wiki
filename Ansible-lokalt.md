@@ -26,4 +26,14 @@ i kommandoraden. Någon gång under första bootningen frågar den efter vilket 
 
 Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in din publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i ~/.ssh/mykey.pub och klistrade in i serverns ~/.ssh/authorized_keys
 
-Ansible kan även jobba med lösenord vad det verkar men nycklar är att föredra.
+För att komma in på servern så man kan editera authorized_keys, kör man enklast
+
+    vagrant ssh
+
+vilket gör att man kommer in direkt. Annars är användarnamn och lösenord 'vagrant'.
+
+Man behöver också ta reda på den virtuella burkens IP-adress. Det står någonstans när man bootar upp med Vagrant, men annars är det enklast att bara lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
+
+    ifconfig
+
+Nu borde vi vara redo att testa vårt först Ansible-kommando för att vara säkra på att vi kommer åt målmaskinen från vår utvecklingsmiljö.
