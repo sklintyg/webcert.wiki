@@ -4,8 +4,8 @@
 
 + Ansible installerat
 + Tilläggsmoduler för Ansible som behövs, se nedan för installation
-++ geerlingguy.mysql
-++ geerlingguy.apache
++     geerlingguy.mysql
++     geerlingguy.apache
 + Linuxburk (Debian/RedHat) tillgänglig. Använd med fördel t.ex. Virtualbox + Vagrant för enkel hantering
 
 För att installera tilläggsmodulerna ovan för Ansible, skriv följande i din kommandotolk:
