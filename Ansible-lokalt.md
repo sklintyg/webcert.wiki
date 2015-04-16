@@ -8,6 +8,10 @@
     +     geerlingguy.apache
 + Linuxburk (Debian/RedHat) tillgänglig. Använd med fördel t.ex. Virtualbox + Vagrant för enkel hantering
 
+Installera Ansible på MacOS X (kräver homebrew)
+
+    brew install ansible
+
 För att installera tilläggsmodulerna ovan för Ansible, skriv följande i din kommandotolk:
 
     ansible-galaxy install geerlingguy.mysql
