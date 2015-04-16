@@ -58,4 +58,10 @@ Man behöver också ta reda på den virtuella burkens IP-adress. Det står någo
 Nu borde vi vara redo att testa vårt först Ansible-kommando för att vara säkra på att vi kommer åt målmaskinen från vår utvecklingsmiljö.
 
 ### Testa ansible
-Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljön. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hostsw
+Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljön. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hosts"-fil i /etc/ansible eller på Mac /usr/local/etc/ansible/hosts. Vi ska dock använda oss av egna hosts-filer beroende på målmiljö.
+
+Skapa enkel hosts-fil
+    [tomcat]
+    webcert-test ansible_ssh_host=192.168.0.198 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+Ovanstående deklarerar en grupp benämnd 'tomcat' och under denna en målmiljö benämnd 'webcert-test'. På samma rad följer sedan ett antal mer eller mindre självbeskrivande properties där man naturligtvis skall ange sin egen målmiljös IP-adress och sökväg till privat ssh nyckel.
