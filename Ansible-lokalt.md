@@ -60,7 +60,8 @@ Nu borde vi vara redo att testa vårt först Ansible-kommando för att vara säk
 ### Testa ansible
 Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljön. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hosts"-fil i /etc/ansible eller på Mac /usr/local/etc/ansible/hosts. Vi ska dock använda oss av egna hosts-filer beroende på målmiljö.
 
-Skapa enkel hosts-fil
+Skapa enkel hosts-fil, vi kan döpa den till 'hosts-dev' för enkelhetens skull. Det spelar väl egentligen ingen roll var någonstans i filsystemet vi befinner oss, men för att göra det lite enklare senare kan vi utgå från /tools/ansible
+
     [tomcat]
     webcert-test ansible_ssh_host=192.168.0.198 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
 
