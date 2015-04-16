@@ -106,3 +106,39 @@ Miljöprofilen 'dev' för våra ansible-filer använder sig av placeholders för
 - %%%DEV-PRIV-KEY%%%
      - Namn på privat ssh-nyckel i din .ssh-mapp.
 
+
+!!!! Exekvering av playbooks
+Man delar upp arbetet med att skapa en målmiljö i tre logiska delar:
+1. Installera mjukvara
+2. Provisionering av respektive applikation
+3. Deployment av respektive applikation
+
+Del 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte riktigt funkar eftersom existerande ansible-jobb är uppsatta för att köras på tre olika fysiska servrar (men på samma portar), medan vår vanliga dev-miljö i regel kör tre separata webservrar på olika portar.
+
+För att starta arbetet, gå till /tools/ansible och kör följande:
+
+    ansible-playbook provision.yml -i hosts_dev
+
+Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras.
+
+Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor.
+
+    ## Change directory to /intygstjanst/ansible
+    ansible-playbook provision.yml -i hosts_dev
+
+    ## Change directory to /webcert/ansible
+    ansible-playbook provision.yml -i hosts_dev
+
+    ## Change directory to /minaintyg/ansible
+    ansible-playbook provision.yml -i hosts_dev
+
+Slutligen kan vi (försöka) deploya respektive applikation
+
+    ## Change directory to /intygstjanst/ansible
+    ansible-playbook deploy.yml -i hosts_dev
+
+    ## Change directory to /webcert/ansible
+    ansible-playbook deploy.yml -i hosts_dev
+
+    ## Change directory to /minaintyg/ansible
+    ansible-playbook deploy.yml -i hosts_dev
