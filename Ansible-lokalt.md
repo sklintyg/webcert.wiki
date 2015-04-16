@@ -45,5 +45,9 @@ vilket gör att man kommer in direkt. Annars är användarnamn och lösenord 'va
 Man behöver också ta reda på den virtuella burkens IP-adress. Det står någonstans när man bootar upp med Vagrant, men annars är det enklast att bara lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
 
     ifconfig
+    eth1      Link encap:Ethernet  HWaddr 08:00:27:3e:6d:4f  
+          inet addr:192.168.0.198  Bcast:192.168.0.255  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          .... osv ....
 
 Nu borde vi vara redo att testa vårt först Ansible-kommando för att vara säkra på att vi kommer åt målmaskinen från vår utvecklingsmiljö.
