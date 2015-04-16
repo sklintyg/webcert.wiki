@@ -1,11 +1,13 @@
-# Komma igång med ansible på egen virtuell maskin
+# Komma igång med ansible på egna virtuella maskiner
 
 **OBS! Denna guide behöver fixas till lite då ansible-baseserad provisionering och deployment av samtliga applikationer mot en fysisk server inte är görbart. Guiden skall anpassas för att beskriva provisionering av en enskild applikation mot en viss server.**
 
 ### Grundförutsättningar
 
+Se nedan för lite installationshjälp
+
 + Ansible installerat
-+ Tilläggsmoduler för Ansible som behövs, se nedan för installation
++ Tilläggsmoduler för Ansible som behövs
     +     geerlingguy.mysql
     +     geerlingguy.apache
 + Linuxburk (Debian/RedHat) tillgänglig. Använd med fördel t.ex. Virtualbox + Vagrant för enkel hantering
@@ -19,7 +21,7 @@ För att installera tilläggsmodulerna ovan för Ansible, skriv följande i din 
     ansible-galaxy install geerlingguy.mysql
     ansible-galaxy install geerlingguy.apache
 
-
+Installation av t.ex. Virtualbox och Vagrant får man läsa på om någon annanstans.
 
 ## Virtuell maskin
 Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla Vagrant-fil för att boota målmiljön:
