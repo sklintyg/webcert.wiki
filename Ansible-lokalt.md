@@ -4,7 +4,7 @@
 
 ### Grundförutsättningar
 
-Se nedan för lite installationshjälp
+_Se nedan för lite installationshjälp_
 
 + Ansible installerat
 + Tilläggsmoduler för Ansible som behövs
@@ -23,8 +23,8 @@ För att installera tilläggsmodulerna ovan för Ansible, skriv följande i din 
 
 Installation av t.ex. Virtualbox och Vagrant får man läsa på om någon annanstans.
 
-## Virtuell maskin
-Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla Vagrant-fil för att boota målmiljön:
+## Virtuella maskiner
+Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla Vagrant-fil för att boota målmiljöerna:
 
     Vagrant.configure("2") do |config|
       config.vm.provision "shell", inline: "echo Ready"
@@ -44,44 +44,54 @@ Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla V
       end
      end
      
-Vi bör dock sätta upp åtminstone två miljöer, webcert och intygstjanst, på olika servrar. Man kan i det fallet enkelt lägga till ytterligare maskin i Vagrantfile så den fullständiga filen blir följande:
-
-    
-
-Starta den virtuella maskinen genom att skriva
+Starta alla virtuella maskiner genom att skriva
 
     vagrant up
 
-i kommandoraden. Någon gång under första bootningen frågar den efter vilket nätverksinterface man vill binda till. Jag har valt den vanliga trådlösa nätverksadaptern. För att ansible-skripten ska fungera senare behöver målmaskinen ha internet-access så den kan hämta grejer via apt/yum etc.
+i kommandoraden. Någon gång under första bootningen för respektive instans frågar den efter vilket nätverksinterface man vill binda till. Jag har valt den vanliga trådlösa nätverksadaptern. För att ansible-skripten ska fungera senare behöver målmaskinen ha internet-access så den kan hämta grejer via apt/yum etc.
 
-Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in din publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i ~/.ssh/mykey.pub och klistrade in i serverns ~/.ssh/authorized_keys
+Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in din publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i ~/.ssh/mykey.pub och klistrade in i ~/.ssh/authorized_keys på respektive instans.
 
 För att komma in på servern så man kan editera authorized_keys, kör man enklast
 
-    vagrant ssh
+    vagrant ssh [instansnamn]
 
 vilket gör att man kommer in direkt. Annars är användarnamn och lösenord 'vagrant'.
 
-Man behöver också ta reda på den virtuella burkens IP-adress. Det står någonstans när man bootar upp med Vagrant, men annars är det enklast att bara lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
+Man behöver också ta reda på IP-adressen för respektive instans, mer specifikt dess LAN-ip. Enklast är att bara lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
 
     ifconfig
     
     eth1  Link encap:Ethernet  HWaddr 02:30:57:fe:ad:ff  
-          inet addr:192.168.0.198  Bcast:192.168.0.255  Mask:255.255.255.0
+          inet addr:192.168.0.136  Bcast:192.168.0.255  Mask:255.255.255.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           .... osv ....
 
-Nu borde vi vara redo att testa vårt först Ansible-kommando för att vara säkra på att vi kommer åt målmaskinen från vår utvecklingsmiljö.
+Nu borde vi vara redo att testa vårt först Ansible-kommando.
 
 ### Testa ansible
-Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljön. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hosts"-fil i /etc/ansible eller på Mac /usr/local/etc/ansible/hosts. Vi ska dock använda oss av egna hosts-filer beroende på målmiljö.
+Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljöerna. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hosts"-fil i /etc/ansible eller på Mac /usr/local/etc/ansible/hosts. Vi ska dock använda oss av egna hosts-filer beroende på målmiljö.
 
-Skapa enkel hosts-fil, vi kan döpa den till 'hosts-dev' för enkelhetens skull. Det spelar väl egentligen ingen roll var någonstans i filsystemet vi befinner oss, men för att göra det lite enklare senare kan vi utgå från /tools/ansible
+Filen hosts_dev bör finnas incheckad under /tools/ansible
 
-    [tomcat]
-    webcert-test ansible_ssh_host=192.168.0.198 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        [apache]
+        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        minaintyg-dev ansible_ssh_host=192.168.0.139 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host=192.168.0.131 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        
+        [tomcat]
+        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        minaintyg-dev ansible_ssh_host=192.168.0.139 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host=192.168.0.131 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        
+        [activemq]
+        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host=192.168.0.131 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        
+        [mysql]
+        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host=192.168.0.131 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
 
-Ovanstående deklarerar en grupp benämnd 'tomcat' och under denna en målmiljö benämnd 'webcert-test'. På samma rad följer sedan ett antal mer eller mindre självbeskrivande properties där man naturligtvis skall ange sin egen målmiljös IP-adress och sökväg till sin privata ssh-nyckel.
 
 #### Pinga miljön
 Nu är det äntligen dags att testa. Gå till katalogen där du skapade din hosts_dev fil (%INTYG_HOME%/tools/ansible) och skriv följande:
