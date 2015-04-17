@@ -1,14 +1,18 @@
 # Komma igång med ansible på egna virtuella maskiner
 
 ### Grundförutsättningar
+Denna guide använder exempel med Virtualbox och Vagrant. Man kan givetvis anpassa sig och använda riktiga servrar eller annan virtualiseringsteknologi om så önskas.
 
 _Se nedan för lite installationshjälp_
 
++ Virtualbox installerat
++ Vagrant installerat
 + Ansible installerat
 + Tilläggsmoduler för Ansible som behövs
     +     geerlingguy.mysql
     +     geerlingguy.apache
-+ Linuxburk (Debian/RedHat) tillgänglig. Använd med fördel t.ex. Virtualbox + Vagrant för enkel hantering
++ Normal utvecklingsmiljö för Intygsprojektet uppsatt, e.g
+    + Kod utcheckad etc.
 
 Installera Ansible på MacOS X (kräver homebrew)
 
@@ -46,9 +50,9 @@ Starta alla virtuella maskiner genom att skriva
 
     vagrant up
 
-i kommandoraden. Någon gång under första bootningen för respektive instans frågar den efter vilket nätverksinterface man vill binda till. Jag har valt den vanliga trådlösa nätverksadaptern. För att ansible-skripten ska fungera senare behöver målmaskinen ha internet-access så den kan hämta grejer via apt/yum etc.
+i kommandoraden. Någon gång under första bootningen för respektive instans frågar den efter vilket nätverksinterface man vill binda till. Jag har valt den vanliga trådlösa nätverksadaptern, det viktiga är att de virtuella maskinerna har internetåtkomst så de kan hämta mjukvara via apt/yum etc.
 
-Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in din publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i ~/.ssh/mykey.pub och klistrade in i ~/.ssh/authorized_keys på respektive instans. Om man vill lägga över sin .pub-nyckel på alla maskiner smidigt så lägg den i samma mapp som din Vagrantfile så dyker den automagiskt upp på alla maskiner under /vagrant i filsystemet.
+Det man behöver göra innan man kan komma igång med att köra Ansible-kommandon är att lägga in sin publika ssh-nyckel i målserverns ~/.ssh/authorized_keys fil. I mitt fall kopierade jag innehållet i min lokala ~/.ssh/mykey.pub och klistrade in i ~/.ssh/authorized_keys på respektive instans. Om man vill lägga över sin .pub-nyckel på alla maskiner smidigt så lägg den i samma mapp som din Vagrantfile så dyker den automagiskt upp på alla maskiner under /vagrant i filsystemet.
 
 För att komma in på servern så man kan editera authorized_keys, kör man enklast
 
@@ -56,7 +60,7 @@ För att komma in på servern så man kan editera authorized_keys, kör man enkl
 
 vilket gör att man kommer in direkt. Annars är användarnamn och lösenord 'vagrant'.
 
-Man behöver också ta reda på IP-adressen för respektive instans, mer specifikt dess LAN-ip. Enklast är att bara lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
+Man behöver också ta reda på IP-adressen för respektive instans, mer specifikt dess LAN-ip så man kan ange detta senare i olika filer ansible använder. Enklast är att kanske att lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
 
     ifconfig
     
@@ -65,7 +69,7 @@ Man behöver också ta reda på IP-adressen för respektive instans, mer specifi
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           .... osv ....
 
-Nu borde vi vara redo att testa vårt först Ansible-kommando.
+Nu borde vi vara redo att testa vårt första Ansible-kommando.
 
 ### Testa ansible
 Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt målmiljöerna. Ansible använder sig av s.k. "Inventory"-filer där man deklarerar grupper och enskilda målmiljöer tillhörande en grupp. I normalfallet letar Ansible efter denna s.k. "hosts"-fil i /etc/ansible eller på Mac /usr/local/etc/ansible/hosts. Vi ska dock använda oss av egna hosts-filer beroende på målmiljö.
@@ -115,7 +119,7 @@ Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 
          "ping": "pong"
     }
 
-Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden (-a "kommando") i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljön.
+Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden (-a "kommando") i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljöerna.
 
     ansible tomcat -a "ls -la" -i hosts_dev 
         
@@ -146,7 +150,7 @@ En uppsättning "dev" filer skall finnas incheckade:
 - /webcert/ansible/hosts_dev
 - /webcert/ansible/host_vars/webcert-dev
 
-Man får just nu manuellt gå igenom dessa och ändra till de IP-adresser man fått för respektive miljö av Vagrant.
+Man får just nu manuellt gå igenom dessa och ändra till de IP-adresser man fått för respektive miljö av Vagrant. Man kan också behöva korrigera namnet på sin privata ssh-nyckel samt ssh-port/användarnamn ifall man använder någon annan virtualiseringsteknologi än den i denna guide.
 
 ### Exekvering av playbooks
 Man delar upp arbetet med att skapa en målmiljö i tre logiska delar:
@@ -160,7 +164,7 @@ För att starta arbetet, gå till /tools/ansible och kör följande:
 
     ansible-playbook provision.yml -i hosts_dev
 
-Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras.
+Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras på respektive målmaskin.
 
 Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor.
 
@@ -173,7 +177,7 @@ Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert
     ## Change directory to /minaintyg/ansible
     ansible-playbook provision.yml -i hosts_dev
 
-Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera alls bra då det inte finns några konfigurationsmappar för "dev" under respektive delsystems "-konfiguration" repo.
+Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera fullständigt då det inte finns några konfigurationsmappar för "dev" under respektive delsystems "-konfiguration" repo, men man kan förstås köra för att testa av exekveringen av Ansible-jobben i sig etc.
 
     ## Change directory to /intygstjanst/ansible
     ansible-playbook deploy.yml -i hosts_dev
