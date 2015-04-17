@@ -26,16 +26,28 @@ Installation av t.ex. Virtualbox och Vagrant får man läsa på om någon annans
 ## Virtuell maskin
 Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla Vagrant-fil för att boota målmiljön:
 
-    Vagrant.configure("2") do |config|      
+    Vagrant.configure("2") do |config|
+      config.vm.provision "shell", inline: "echo Ready"
       config.vm.box = "ubuntu/trusty64"  
       config.vm.network "public_network"
+     
+      config.vm.define "webcert" do |webcert|
+     
+      end
        
-      config.vm.provider :virtualbox do |vb|
-         vb.name = "intygdevtest"
-         vb.customize ["modifyvm", :id, "--ostype", "Ubuntu_64"]
-       end
+      config.vm.define "intygstjanst" do |intygstjanst|
+             
+      end
+        
+      config.vm.define "minaintyg" do |minaintyg|
+             
+      end
      end
      
+Vi bör dock sätta upp åtminstone två miljöer, webcert och intygstjanst, på olika servrar. Man kan i det fallet enkelt lägga till ytterligare maskin i Vagrantfile så den fullständiga filen blir följande:
+
+    
+
 Starta den virtuella maskinen genom att skriva
 
     vagrant up
