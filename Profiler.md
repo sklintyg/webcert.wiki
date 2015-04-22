@@ -1,4 +1,4 @@
-Webcert kan köras från Maven i en Jetty-container genom att gå till mappen _webcert/web_ och köra:
+Webcert kan köras från Maven i en Jetty-container genom att gå till mappen _/web_ och köra:
 
     mvn jetty:run
 
