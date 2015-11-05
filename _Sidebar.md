@@ -10,5 +10,5 @@
         * [Roller & Previlegier](Roller-och-previlegier)
         * [Features](Features)
         * [Modeller](Modeller)
-        * [ViewStats](ViewStates)
+        * [ViewStates](ViewStates)
         * [Proxies](Proxies)
