@@ -7,7 +7,7 @@
     * [Webjars](Webjars)
     * [Byggprocess](Byggprocess)
     * [Viktiga Koncept](Viktiga-koncept)
-        * [Förhållandet webcert och intygstyper](webcers-vs-intygstyper)
+        * [webcert vs intygstyper](webcert-vs-intygstyper)
         * [Roller & Previlegier](Roller-och-previlegier)
         * [Features](Features)
         * [Modeller](Modeller)
