@@ -5,7 +5,7 @@ Varje intygstyp har ett eget sourcetree under `<intygstyp>/src/main/resources/ME
 
 Syftet med uppdelningen webcert/intygstyper är att webcert inte skall behöva ha kännedom om intygsspecifik information och all kod som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Alla intygsmoduler realiserar funktionaliteten som krävs för att visa intyg samt skapa/editera utkast av intygstypen.
 
-Bygget av varje intygstyp i intygstypsrepot resulterar i en jar som innehåller både backend och frontenddelarna (strukturerade enligt [webjar](#Webjars)). Webcertdelarna för ett intyg (i exemplet ts-diabetes men samma princip för andra typer) återfinns under (jar)/META-INF/resources/webjars/ts-diabetes/**webcert**. Motsvarande finns en **/minaintyg** katalog enligt samma mönster som hanterar visning av ett intyg i Mina Intyg.
+Bygget av varje intygstyp i intygstypsrepot resulterar i en jar som innehåller både backend och frontenddelarna (strukturerade enligt [webjar](#webjars)). Webcertdelarna för ett intyg (i exemplet ts-diabetes men samma princip för andra typer) återfinns under (jar)/META-INF/resources/webjars/ts-diabetes/**webcert**. Motsvarande finns en **/minaintyg** katalog enligt samma mönster som hanterar visning av ett intyg i Mina Intyg.
 
 Fil | Innehåll
 ---|---------
