@@ -10,7 +10,14 @@ Frontend i webcert är baserad på ramverken
 
 Beroendet till dessa hanteras som övriga mavendependencies via [webjars](webjars) och deras källkod är därför inte incheckade i projekten.
 
-I [byggprocessen](Byggprocess) används flera verktyg ur NodeJS ekosystemet såsom Grunt, Karma, Protractor mm. Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet.
+I [byggprocessen](Byggprocess) används flera verktyg ur ekosystemet kring NodeJS såsom 
+
+* Grunt
+* Karma
+* Jasmine
+* Protractor
+
+Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet.
 
 ## Komponenter i webcert
 ![Komponenter i webcert](images/webcert-components.gif)
