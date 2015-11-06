@@ -1,5 +1,5 @@
 ## Komponenter i webcert
-
+![Komponenter i webcert](images/webcert-components.png)
 
 ## Ramverk & Verktyg
 Frontend i webcert är baserad på ramverken
