@@ -81,18 +81,8 @@ Alla projekten byggs huvudsakligen av Maven, men för att dra nytta av NodeJS ba
 
 Den resulterande jar artefakten för en intygsmodul innehåller förutom resurserna i src även en genererad minifierad och sammanslagen fil **module.min.js** som innehåller _alla_ js + templates som utgör modulen. I en produktionsmiljö är det endast denna fil samt css filen som laddas för en modul men i en dev miljö vill man i debugsyfte ha de ominifierade och enskilda komponenterna att ladda var för sig. 
 
-
-### Webjars
-Istället för att ha källkod för klientkod (angular/bootstrap/intygstyper etc) incheckade använder vi oss av [webjars](http://www.webjars.org/) för kunna att hanterade klientresurs beroenden med hjälp av maven ex.
-
-```xml
-<dependency>
-  <groupId>org.webjars</groupId>
-  <artifactId>angular-ui-bootstrap</artifactId>
-</dependency>
-```
-Via Spring MVC's Resourceservlet servas resurser direkt från webjarfilerna till klienten. Under Mavenbygget packas de också upp till _webjardependencies_ för att köra js tester.
-
+### Tester
+Enhetstester av javascript körs vid bygget mha. Jasmine / Karma.
     
 ## Egenutvecklade koncept
 ### Modulsystem
