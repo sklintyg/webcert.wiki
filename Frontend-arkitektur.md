@@ -33,7 +33,7 @@ Klientkoden som används i webcert ligger distribuerad i tre olika repositories:
 Appens huvudsakliga kod ligger under `/webcert/web/src/main/webapp/app`
 
 ###common
-(OBS: WEBCERT-2124 kommer flytta all klientkod från common till resp applikations repo, så detta är under förändring)
+(OBS: WEBCERT-2114 kommer flytta all klientkod från common till resp applikations repo, så detta är under förändring)
 
 Webcert klientkod som är gemensam för *alla* intygstyper ligger under
 
