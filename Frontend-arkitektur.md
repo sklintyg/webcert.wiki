@@ -24,7 +24,7 @@ Dessa laddas ner och installeras av maven under bygget och behövs alltså inte 
 Det som skiljer applikationen från en standard angular app är tillägget av proxies, ViewStates samt Models som förklaras senare.
 
 ## Kodstruktur
-Generellt sett är koden grupperad per feature/funktion. Detta enligt best practice i lite större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
+Generellt sett är koden grupperad per feature/funktion. Detta enligt best practice i större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
 Klientkoden som används i webcert ligger distribuerad i tre olika repositories:
 
 ###webcert/web
