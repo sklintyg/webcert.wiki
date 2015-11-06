@@ -3,7 +3,6 @@
 * [Stubbar](Stubbar)
 * [Testbarhets-APIer](Testbarhets-APIer)
 * [Frontend arkitektur](Frontend-arkitektur)
-    * [Ramverk](Ramverk)
     * [Webjars](Webjars)
     * [Byggprocess](Byggprocess)
     * [Viktiga Koncept](Viktiga-koncept)
