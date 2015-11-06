@@ -1,6 +1,3 @@
-## Komponenter i webcert
-![Komponenter i webcert](images/webcert-components.png)
-
 ## Ramverk & Verktyg
 Frontend i webcert är baserad på ramverken
 
@@ -13,7 +10,11 @@ Frontend i webcert är baserad på ramverken
 
 Beroendet till dessa hanteras som övriga mavendependencies via [webjars](webjars) och deras källkod är därför inte incheckade i projekten.
 
-I [byggprocessen](Byggprocess) används flera verktyg ur NodeJS ekosystemet såsom Grunt, Karma, Protractor mm. Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet. 
+I [byggprocessen](Byggprocess) används flera verktyg ur NodeJS ekosystemet såsom Grunt, Karma, Protractor mm. Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet.
+
+## Komponenter i webcert
+![Komponenter i webcert](images/webcert-components.gif)
+Det som skiljer applikationen från en standard angular app är tillägget av proxies, ViewStates samt Models som förklaras senare.
 
 ## Kodstruktur
 Generellt sett är koden grupperad per feature/funktion. Detta enligt best practice i lite större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
