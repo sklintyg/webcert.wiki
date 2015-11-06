@@ -8,7 +8,9 @@ Frontend i webcert är baserad på ramverken
 * jquery (1.9.0)
 * momentjs (2.7.0)
 
-Dessa hanteras som maven-dependencies via webjars och är därför inte incheckade i projekten.
+Beroendet till dessa hanteras som övriga mavendependencies via [webjars](webjars) och deras källkod är därför inte incheckade i projekten.
+
+I [byggprocessen](Byggprocess) används flera verktyg ur NodeJS ekosystemet såsom Grunt, Karma, Protractor mm. Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet. 
 
 ## Kodstruktur
 Generellt sett är koden grupperad per feature/funktion. Detta enligt best practice i lite större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
