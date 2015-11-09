@@ -1,8 +1,8 @@
 ##Modell
-Ofta används den JSON som returnerar ett "objekt" från ett REST api även direkt som modell i angula appen. För att separera beroendet mellan vad ett transportformat har för utseende och vilkem modell som passar klienten finns i webcert en tydlig skillnad mellan dessa. Ett utkast som hämtas från backend har en struktur och internt i klienten har det ett annat när det editeras. Detta ger en större frihet att anpassa klientmodellen för sitt syfte och bättre möjligheter att tex skriva tester. Arvet från en basmodell ger också återanvändning av kod tex när det gäller att serialisera/deserialisera modellen i kommunikationen med backend.
+Ofta används den JSON som returnerar ett "objekt" från ett REST api även direkt som modell i angular appen. För att separera mellan vad ett transportformat har för utseende och vilken modell som klienten vill arbeta med finns i webcert en tydlig skillnad mellan dessa. Ett utkast som hämtas från backend har en struktur och internt i klienten har det ett annat när det editeras. Detta ger en större frihet att anpassa klientmodellen för sitt syfte och bättre möjligheter att tex skriva tester. Arvet från en basmodell ger också återanvändning av kod tex när det gäller att serialisera/deserialisera modellen i kommunikationen med backend.
 
 ##Objektmodell för ett utkast
-Som förhoppningsvis framgår av bilden nedan är många delar av ett utkasts modell gemensamma mellan intyg och ligger därför i **common**. Den intygsspecifika modellen utökar och definerar den precisa modellen som respektive intyg hanterar.
+Som förhoppningsvis framgår av bilden nedan är många delar av ett utkasts modell gemensamma mellan intyg och ligger därför i **common**. Den intygsspecifika modellen utökar och definerar den precisa modellen som respektive intyg hanterar. Grovt sett kan man säga att komponenterna i webcert common har generisk funktionalitet som operar på alla intygsmodeller (from/to transportformat etc) medan varje intygs utkastmodell definerar vilka properties som finns i modellen och ev transformationsfunktioner för resp. property.
 
 
 ![js-classes](images/intyg-js-classes.png)
