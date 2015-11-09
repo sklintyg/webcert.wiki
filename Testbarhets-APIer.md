@@ -5,6 +5,8 @@ Webcert innehåller flera REST-tjänster för att möjliggöra/underlätta autom
 |IntygResource|Webcert|/intyg|
 |QuestionResource|Webcert|/questions|
 |LogResource|Log-Sender|/logMessages|
+|Set user role|Webcert|/api/testability/userrole/{UserRole}|
+|Get user role|Webcert|/api/testability/userrole|
 
 Samtliga REST-tjänster är aktiva när Webcert körs i Maven Jetty med profilerna `dev`, och kan aktiveras explicit med profilen `testability-api`.
 
