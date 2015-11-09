@@ -106,11 +106,11 @@ Enhetstester av klientkod körs vid bygget mha. Jasmine / Karma. Dessa körs und
 ## Resursladdning / Bootstrapping av appen
 Funktionalitet som är intygsspecifik finns under respektive intygs modulprojekt. Detta återspeglas även i hur applikationen laddar resurser i runtime.
 
-![resursladdning i webcert](images/resourceloading-webcert.gif)
+![resursladdning i webcert](images/resourceloading-webcert.png)
 
 Intygsmodulsystemet påverkar även hur appen initialiseras i runtime, eftersom det inte är hårdkodat vilka [intygsmoduler](#intygsmoduler) som finns tillgängliga i runtime så laddas dessa dynamiskt till skillnad från att ha en `<script src=...` i sidan. Initialiseringen av webcert appen och modulladdning sker av `/webcert/web/src/main/webapp/app/app.js` enligt följande:
 
-![bootstrapping](images/bootstrapping-webcert.gif)
+![bootstrapping](images/bootstrapping-webcert.png)
  
 Som man kan se av ovanstående är det en ganska komplex process för en icke-minifierad konfiguration jämfört med en "prod" lik miljö. I stort sett görs samma process av grunt-tasks under bygget för att skapa **.min.js** filerna, 
 
