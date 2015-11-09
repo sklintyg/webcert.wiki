@@ -60,7 +60,7 @@ Koden är uppdelad efter feature, och i roten återfinns
 * `templates.js` (genererad fil) Innehåller templateCache entries för alla .html templates som finns under features ktalogerna.
 
 ###intygsmoduler
-Syftet med uppdelningen modulsystemet och dess intygsmoduler är att webcert applikationen inte skall ha kännedom om intygsspecifik information och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till nya intygstyper utan att förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa intyget samt skapa/editera utkast av intygstypen.
+Syftet med modulsystemet och dess intygsmoduler är att webcertapplikationen inte skall ha kännedom om intygsspecifik information och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa intyget samt skapa/editera utkast av intygstypen.
 
 Varje intygstyp är en egen maven modul i intygstyper repot. Webcert-klienddelar har där ett eget sourcetree i respektive modul, exempelvis [ts-diabetes](https://github.com/sklintyg/intygstyper/tree/develop/ts-diabetes)
  
