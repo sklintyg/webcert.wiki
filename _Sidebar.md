@@ -4,7 +4,6 @@
 * [Testbarhets-APIer](Testbarhets-APIer)
 * [Frontend arkitektur](Frontend-arkitektur)
     * [Webjars](Webjars)
-    * [Byggprocess](Byggprocess)
     * [Viktiga Koncept](Viktiga-koncept)
         * [Roller & Previlegier](Roller-och-previlegier)
         * [Features](Features)
