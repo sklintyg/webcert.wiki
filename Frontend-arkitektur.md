@@ -21,7 +21,7 @@ Dessa laddas ner och installeras av maven under bygget och behövs alltså inte 
 
 ## Komponenter i webcert
 
-I Webbläsaren är koden skiktat enligt bilden nedan, där varje komponenttyp har ett eget syfte och ansvarsområde. Det som skiljer applikationen från en standard angular app är tillägget av koncepten
+I Webbläsaren är koden skiktad enligt bilden nedan, där varje komponenttyp har ett eget syfte och ansvarsområde. Det som skiljer applikationen från en standard angular app är tillägget av koncepten
 
 * [Proxies](Proxies)
 * [ViewStates](ViewStates)
