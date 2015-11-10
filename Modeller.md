@@ -4,7 +4,9 @@ I många angular sppar används den JSON som returnerar ett "objekt" från ett R
 Modeller används även för andra delar som `common.UserModel` och `common.AvtalModel` men i ett betydligt enklare form.
 
 ##Attic
-Flera av intygstyperna har en informationsmodell som i princip säger att "Om ruta x är ikryssad, måste även fält Y anges" dvs ett val kan trigga visa/dölj andra fält. Ett exempel på detta är kryssrutan för smittskydd i fk7263. För att kunna hantera kravet att "toggling" av sådana fält skall komma ihåg tidigare inmatad information finns konceptet *attic*. Som man kan se i bilden som beskriver [objektmodellen för utkast](#Objektmodell för ett utkast), har alla utkastmodeller atticstöd via arv. Grovt sätt kan man säga att attic konceptet inför en 1 stegs undo funktion där `updateToAttic` respektive  `restoreFromAttic` för en viss property hanteras manuellt fält för fält via logik i controllers.
+Flera av intygstyperna har en informationsmodell som i princip säger att "Om ruta x är ikryssad, måste även fält Y anges" dvs ett val kan trigga visa/dölj andra fält. Ett exempel på detta är kryssrutan för smittskydd i fk7263. För att kunna hantera kravet att "toggling" av sådana fält skall komma ihåg tidigare inmatad information finns konceptet *attic*. Som man kan se i bilden nedan som beskriver objektmodellen för utkast så har alla utkastmodeller atticstöd via arv. 
+
+Grovt sätt kan man säga att attic konceptet inför en 1 stegs undo funktion där `updateToAttic` respektive  `restoreFromAttic` för en viss property hanteras manuellt fält för fält via logik i controllers.
 
 ##Objektmodell för ett utkast
 Som framgår av bilden nedan är många delar av ett utkasts modell gemensamma mellan intygstyper och ligger därför i **common**. Den intygsspecifika modellen utökar och definerar den precisa modellen som respektive intyg hanterar. Grovt sett kan man säga att komponenterna i webcert common har generisk funktionalitet som opererar på alla intygsmodeller (update, clear, from/to transportformat etc) medan varje intygs utkastmodell definerar vilka properties som finns i modellen och ev transformationsfunktioner för resp. property.
