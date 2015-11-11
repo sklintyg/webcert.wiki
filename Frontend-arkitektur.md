@@ -10,7 +10,7 @@ Frontend i webcert är baserad på ramverken
 
 Beroendet till dessa hanteras som övriga mavendependencies via [webjars](webjars) och deras källkod är därför inte incheckade i projekten.
 
-I [byggprocessen](Byggprocess) används flera verktyg ur ekosystemet kring NodeJS såsom 
+I [byggprocessen](#Byggprocess) används flera verktyg ur ekosystemet kring NodeJS såsom 
 
 * Grunt
 * Karma
