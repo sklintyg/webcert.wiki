@@ -33,7 +33,7 @@ I Webbläsaren är koden skiktad enligt bilden nedan, där varje komponenttyp ha
 
 
 ## Kodstruktur
-Generellt sett är klientkoden grupperad per feature/funktion. Detta enligt best practice i större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
+Vi arbetar för att ha klientkod grupperad per feature/funktion även om det inte är konsekvent genom hela kodbasen och för alal projekt. Detta enligt best practice i större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
 Klientkoden som används i webcert ligger distribuerad i tre olika repositories:
 
 ###webcert/web
