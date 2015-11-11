@@ -17,7 +17,7 @@ I [byggprocessen](#byggprocess) används flera verktyg ur ekosystemet kring Node
 * Jasmine
 * Protractor
 
-Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet. För att använda vissa funktioner (`grunt server`, `grunt test` etc) vid utveckling är det dock bra att installera NodeJS och Grunt lokalt på maskinen.
+Dessa laddas ner och installeras av maven under bygget och behövs alltså inte installeras för att bygga och starta systemet. För att använda vissa funktioner (`grunt server`, `grunt test` etc) vid utveckling är det dock bra att installera aktuell version av NodeJS och grunt-cli lokalt på maskinen.
 
 ## Komponenter i webcert
 
