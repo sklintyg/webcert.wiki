@@ -11,7 +11,7 @@ Grovt sätt kan man säga att attic konceptet inför en 1 stegs undo funktion d�
 ##Objektmodell för ett utkast
 Som framgår av bilden nedan är många delar av ett utkasts modell gemensamma mellan intygstyper och ligger därför i **common**. Den intygsspecifika modellen utökar och definerar den precisa modellen som respektive intyg hanterar. Grovt sett kan man säga att komponenterna i webcert common har generisk funktionalitet som opererar på alla intygsmodeller (update, clear, from/to transportformat etc) medan varje intygs utkastmodell definerar vilka properties som finns i modellen och ev transformationsfunktioner för resp. property.
 
-![js-classes](images/intyg-js-classes.png)
+![js-classes](images/webcert-intygstyper-component-relations.png)
 
 ##Hur modellen samverkar med andra komponenter
 ###Flöde från server till klient (editera ett utkast)
