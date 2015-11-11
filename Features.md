@@ -26,10 +26,7 @@ Featurekonfigurationen är en del av den UserModel som laddas vid uppstart av ap
 "skickaIntyg.ts-bas",
 "skickaIntyg.ts-diabetes"]
 ```
-Som man kan utläsa av exemplet ovan kan en feature även vara definerad på intygsnivå. För att en viss feature skall vara aktiv måste:
-
-* featuren vara aktiv på webcertnivå
-* om en intygstyp finns med i kontexten måste den också finnas med
+Som man kan utläsa av exemplet ovan kan en feature även vara definerad på intygsnivå. För att en viss feature skall vara aktiv måste featuren vara aktiv på webcertnivå _och_ på intygsnivå (om intygstyp an angiven i kontexten)
 
 Precis som för roller och previligiekontrollerna använder man `wc-authority` direktivet för att matcha på feature:
 
