@@ -1,4 +1,4 @@
-I webcert finns många krav kring vad en viss användare har rätt att se och göra baserat på vad personen har för roll i vården. En användare får vid inloggning-processen en roll, exempelvis `"Läkare"`. Varje roll har sedan i sin tur ett antal tillhörande previlegier, exempelvis `"Skriva intyg", "Signera intyg"`. Rollen och dess previlegier återfinns i en UserModel som applikationen laddar vid uppstart.
+I webcert finns många krav kring vad en viss användare har rätt att se och göra baserat på vad personen har för roll i vården. En användare får vid inloggning-processen en roll, exempelvis `"Läkare"`. Varje roll har sedan i sin tur ett antal tillhörande previlegier, till exempel `"Skriva intyg", "Signera intyg"`. Rollen och dess previlegier återfinns i en UserModel som applikationen laddar vid uppstart.
 
 Syftet med roll/previlegiesystemet är att finkornigt kunna styra vilka funktioner och menyval som skall vara tillgängliga för användaren.
 
