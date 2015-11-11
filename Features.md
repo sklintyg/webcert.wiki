@@ -26,7 +26,9 @@ Featurekonfigurationen är en del av den UserModel som laddas vid uppstart av ap
 "skickaIntyg.ts-bas",
 "skickaIntyg.ts-diabetes"]
 ```
-Som man kan utläsa av exemplet ovan kan en feature även vara definerad på intygsnivå. För att en viss feature skall vara aktiv måste featuren vara aktiv på webcertnivå _och_ på intygsnivå (om intygstyp an angiven i kontexten)
+Som man kan utläsa av exemplet ovan kan en feature även vara definerad på intygsnivå (makulera fk7263 är aktiv, men inte makulera ts-bas tex). 
+
+För att en viss feature skall vara aktiv måste featuren vara aktiv på webcertnivå *och* på intygsnivå (om intygstyp an angiven i kontexten)
 
 Precis som för roller och previligiekontrollerna använder man `wc-authority` direktivet för att matcha på feature:
 
