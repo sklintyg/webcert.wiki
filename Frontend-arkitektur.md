@@ -1,3 +1,5 @@
+Här hittar du en genomgång av viktiga koncept för att kunna utveckla i webcerts frontend. Du förutsätts vara utvecklare och känna till hur angularJS fungerar och är uppbyggt.  Tyngdpunkten ligger på att översiktligt beskriva de egenutvecklade koncept vi adderar ovanpå angularJS ramverk.
+ 
 ## Ramverk & Verktyg
 Frontend i webcert är baserad på ramverken
 
@@ -113,5 +115,4 @@ Intygsmodulsystemet påverkar även hur appen initialiseras i runtime, eftersom 
 ![bootstrapping](images/bootstrapping-webcert.png)
  
 Som man kan se av ovanstående är det en ganska komplex process för en icke-minifierad konfiguration jämfört med en "prod" lik miljö. I stort sett görs samma process av grunt-tasks under bygget för att skapa **.min.js** filerna, 
-
 
