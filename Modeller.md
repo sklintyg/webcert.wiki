@@ -4,7 +4,7 @@ I många angular appar används den JSON som returneras från ett REST api även
 Modeller används även för andra delar som `common.UserModel` och `common.AvtalModel` men i ett betydligt enklare form.
 
 ##Attic
-Flera av intygstyperna har en informationsmodell som i princip säger att "Om ruta x är ikryssad, måste även fält Y anges" dvs ett val kan trigga visa/dölj andra fält. Ett exempel på detta är kryssrutan för smittskydd i fk7263. För att kunna hantera kravet att "toggling" av sådana fält skall komma ihåg tidigare inmatad information finns konceptet *attic*. Som man kan se i bilden nedan som beskriver objektmodellen för utkast så har alla utkastmodeller atticstöd via arv. 
+Flera av intygstyperna har en regler som i princip säger att "Om ruta x är ikryssad, måste även fält Y anges" dvs ett val kan trigga visa/dölj andra fält. Ett exempel på detta är kryssrutan för smittskydd i fk7263. För att kunna hantera kravet att "toggling" av sådana fält skall komma ihåg tidigare inmatad information finns konceptet *attic*. Som man kan se i bilden nedan som beskriver objektmodellen för utkast så har alla utkastmodeller atticstöd via arv. 
 
 Grovt sätt kan man säga att attic konceptet inför en 1 stegs undo funktion där `updateToAttic` respektive  `restoreFromAttic` för en viss property hanteras manuellt fält för fält via logik i controllers.
 
