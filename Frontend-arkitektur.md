@@ -1,4 +1,4 @@
-Här hittar du en genomgång av viktiga koncept för att kunna utveckla i webcerts frontend. Du förutsätts vara utvecklare och känna till hur angularJS fungerar och är uppbyggt.  Tyngdpunkten ligger på att översiktligt beskriva de egenutvecklade koncept vi adderar ovanpå angularJS ramverk.
+Här hittar du en genomgång av viktiga koncept för att kunna utveckla i webcerts frontend. Du förutsätts vara utvecklare och känna till hur angularJS fungerar och är uppbyggt.  Tyngdpunkten ligger på att översiktligt beskriva de egenutvecklade koncept vi adderar ovanpå angularJS ramverk kring hantering av modeller och komponenter som används vid författande av intyg.
  
 ## Ramverk & Verktyg
 Frontend i webcert är baserad på ramverken
