@@ -33,22 +33,20 @@ I Webbläsaren är koden skiktad enligt bilden nedan, där varje komponenttyp ha
 
 
 ## Kodstruktur
-Vi arbetar för att ha klientkod grupperad per feature/funktion även om det inte är konsekvent genom hela kodbasen och för alal projekt. Detta enligt best practice i större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera koden.
+Vi arbetar för att ha klientkod grupperad per feature/funktion även om det inte är konsekvent genom hela kodbasen och för alla projekt. Detta enligt best practice i större projekt för att öka graden av separation/modularisering och göra det enklare att återanvända och navigera i koden.
 Klientkoden som används i webcert ligger distribuerad i tre olika repositories:
 
 ###webcert/web
 
-Här återfinns dels startsidor (jsp) för applikationen samt klientresurser som har med webcerts struktur i helhet - menysystem, navigation och funktionalitet som inte är intygsrelaterat.
+Här återfinns dels startsidor (jsp) för applikationen samt klientresurser som hanterar webcerts struktur i helhet - menysystem, navigation och funktionalitet - som inte är intygsrelaterat.
 
 ![webcert-web-codestructure](images/webcert-web-codestructure.png)
 
-Den resulterande WAR filen för webcert innehåller förutom resurserna i src/main/resources även en genererad minifierad och sammanslagen fil **app.min.js** som innehåller alla js + templates som utgör modulen. I en produktionsmiljö är det endast denna fil samt css filen som laddas för webcerts kärnfunktioner men i en dev miljö vill man ofta i debugsyfte ha de ominifierade och enskilda komponenterna att ladda var för sig (vilket är default).
+Den resulterande WAR filen för webcert innehåller förutom resurserna i src/main/resources även en genererad minifierad och sammanslagen fil **app.min.js** - innehållande alla js + templates som utgör modulen. I en produktionsmiljö är det endast denna fil samt css filen som laddas för webcerts kärnfunktioner, men i en dev miljö vill man ofta i debugsyfte ha de ominifierade och enskilda komponenterna att ladda var för sig (vilket är default).
 
 
 ###common
-(OBS: WEBCERT-2114 planerar att flytta all klientkod från common till resp applikations repo, så detta är under förändring)
-
-Intygsrelaterad klientkod som är gemensam för **alla** intygstyper (signera, makulera och kopiera intyg etc) ligger under:
+Intygsrelaterad klientkod för funktioner som är gemensam för **alla** intygstyper (signera, makulera och kopiera intyg etc) ligger under:
 
 `/web/src/main/resources/META-INF/resources/webjars/common/webcert`
 
@@ -62,16 +60,16 @@ Koden är uppdelad efter feature, och i roten återfinns
 * `templates.js` (genererad fil) Innehåller templateCache entries för alla .html templates som finns under features ktalogerna.
 
 ###intygsmoduler
-Syftet med modulsystemet och dess intygsmoduler är att webcertapplikationen inte skall ha kännedom om intygsspecifik information och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa intyget samt skapa/editera utkast av intygstypen.
+Syftet med modulsystemet och dess intygsmoduler är att webcert-applikationen inte skall ha kännedom om intygsspecifik information och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa, skapa och editera utkast av intygstypen.
 
-Varje intygstyp är en egen maven modul i intygstyper repot. Webcert-klienddelar har där ett eget sourcetree i respektive modul, exempelvis [ts-diabetes](https://github.com/sklintyg/intygstyper/tree/develop/ts-diabetes)
+Varje intygstyp är en egen maven modul i intygstyper repot. Webcert-klientdelar har där ett eget sourcetree i respektive modul, exempelvis [ts-diabetes](https://github.com/sklintyg/intygstyper/tree/develop/ts-diabetes)
  
 `/ts-diabetes/src/main/resources/META-INF/resources/webjars/ts-diabetes/webcert`
 
 ![intygstyp ts-diabetes exempel](images/intygstyp-ts-diabetes-codestructure.png)
 
 
-Bygget av varje intygstyp i intygstyper resulterar i en jar som innehåller både backend och frontenddelarna där statiska frontendresurser är strukturerade enligt [webjar](#Webjars)). Webcertdelarna för ett intyg (i exemplet ts-diabetes men samma princip för andra typer) återfinns under (jar)/META-INF/resources/webjars/ts-diabetes/**webcert**. 
+Bygget av varje intygstyp i intygstyper resulterar i en `jar` som innehåller både backend och frontenddelarna där statiska frontendresurser är strukturerade enligt [webjar](#Webjars)). Webcertdelarna för ett intyg (i exemplet ts-diabetes men samma princip för andra typer) återfinns under (jar)/META-INF/resources/webjars/ts-diabetes/**webcert**. 
 Motsvarande finns en **/minaintyg** katalog enligt samma mönster som hanterar visning av ett intyg i Mina Intyg.
 
 Fil | Innehåll
@@ -110,7 +108,7 @@ Funktionalitet som är intygsspecifik finns under respektive intygs modulprojekt
 
 ![resursladdning i webcert](images/resourceloading-webcert.png)
 
-Intygsmodulsystemet påverkar även hur appen initialiseras i runtime, eftersom det inte är hårdkodat vilka [intygsmoduler](#intygsmoduler) som finns tillgängliga i runtime så laddas dessa dynamiskt till skillnad från att ha en `<script src=...` i sidan. Initialiseringen av webcert appen och modulladdning sker av `/webcert/web/src/main/webapp/app/app.js` enligt följande:
+Intygsmodulsystemet påverkar även hur appen initialiseras i runtime, eftersom det inte är hårdkodat vilka [intygsmoduler](#intygsmoduler) som finns tillgängliga i runtime så laddas dessa dynamiskt till skillnad från att statiskt importera `<script src=...` i sidan. Initialiseringen av webcert appen och modulladdningen hanteras av `/webcert/web/src/main/webapp/app/app.js` enligt följande:
 
 ![bootstrapping](images/bootstrapping-webcert.png)
  
