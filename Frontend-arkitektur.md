@@ -103,7 +103,7 @@ startas en proxyserver som fångar upp, processar och servar lokala ändringar d
 Enhetstester av klientkod körs vid bygget mha. Jasmine / Karma. Dessa körs under testfasen av maven men kan också köras enskilt med `grunt test` i lämplig katalog.
     
 
-## Resursladdning / Bootstrapping av appen
+## Modulsystem - Bootstrapping av appen
 Funktionalitet som är intygsspecifik finns under respektive intygs modulprojekt. Detta återspeglas även i hur applikationen laddar resurser i runtime.
 
 ![resursladdning i webcert](images/resourceloading-webcert.png)
