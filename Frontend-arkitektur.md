@@ -60,7 +60,7 @@ Koden är uppdelad efter feature, och i roten återfinns
 * `templates.js` (genererad fil) Innehåller templateCache entries för alla .html templates som finns under features ktalogerna.
 
 ###intygsmoduler
-Syftet med modulsystemet och dess intygsmoduler är att "host-applikationer" som Mina Intyg, Webcert och Intygstjänsten inte skall ha kännedom om intygsspecifik information - och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa, skapa och editera utkast av intygstypen.
+Syftet med modulsystemet och dess intygsmoduler är att "host-applikationer" som Mina Intyg, Webcert och Intygstjänsten inte skall ha kännedom om intygsspecifik information - och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa, skapa och editera utkast av intygstypen. Se även under [intygstypers wiki](https://github.com/sklintyg/intygstyper/wiki/Intygstyper---modulsystem) för vidare förklaring.
 
 Varje intygstyp är en egen maven modul i intygstyper repot. Webcert-klientdelar har där ett eget sourcetree i respektive modul, exempelvis [ts-diabetes](https://github.com/sklintyg/intygstyper/tree/develop/ts-diabetes)
  
@@ -113,4 +113,3 @@ Intygsmodulsystemet påverkar även hur appen initialiseras i runtime, eftersom 
 ![bootstrapping](images/bootstrapping-webcert.png)
  
 Som man kan se av ovanstående är det en ganska komplex process för en icke-minifierad konfiguration jämfört med en "prod" lik miljö. I stort sett görs samma process av grunt-tasks under bygget för att skapa **.min.js** filerna, 
-
