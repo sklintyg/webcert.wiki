@@ -1,6 +1,6 @@
 Observera att vi här pratar om två olika typer av profiler:
-- Maven profiler som styr aktivering av olika byggsteg och maven-pluginers beteende. Aktiveras vid mavenkörning med Pprofile1,profile2
-- Spring profiler som används för att aktivera olika springkomponenter i runtime, aktiveras vid körning med -Dspring.profiles.active=xxx,yyy
+- **Mavenprofiler** som styr aktivering av olika byggsteg och maven-pluginers beteende och aktiveras vid mavenkörning med Pprofile1,profile2
+- **Springprofiler** som används för att aktivera olika springkomponenter i runtime och aktiveras vid körning med -Dspring.profiles.active=xxx,yyy
  
 ##Mavenprofiler
 integrationstester för webcert REST endpoints kan aktiveras genom att aktivera profilen integration-test
