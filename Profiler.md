@@ -7,7 +7,7 @@ integrationstester för webcert REST endpoints kan aktiveras genom att aktivera 
 
     /web> mvn verify -Pintegration-test
 
-Om man sitter och utvecklar just ett integrationstest och kör dom ofta, kan man skippa enhetstesterna
+Om man sitter och utvecklar just ett integrationstest och kör dom ofta, kan man skippa just enhetstesterna med:
 
     /web> mvn verify -Pintegration-test -DskipTests=true
 
