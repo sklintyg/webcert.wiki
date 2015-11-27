@@ -2,7 +2,7 @@ Observera att vi här pratar om två olika typer av profiler:
 - **Mavenprofiler** som styr aktivering av olika byggsteg och maven-pluginers beteende och aktiveras vid mavenkörning med Pprofile1,profile2
 - **Springprofiler** som används för att aktivera olika springkomponenter i runtime och aktiveras vid körning med -Dspring.profiles.active=xxx,yyy
  
-##Mavenprofiler
+#Mavenprofiler
 integrationstester för webcert REST endpoints kan aktiveras genom att aktivera profilen integration-test
 
     /web> mvn verify -Pintegration-test
@@ -11,7 +11,7 @@ Om man sitter och utvecklar just ett integrationstest och kör dom ofta, kan man
 
     /web> mvn verify -Pintegration-test -DskipTests=true
 
-##Springprofiler
+#Springprofiler
 Webcert kan köras från Maven i en Jetty-container genom att gå till mappen _/web_ och köra:
 
     mvn jetty:run
