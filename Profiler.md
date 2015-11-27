@@ -3,14 +3,14 @@ Observera att vi här pratar om två olika typer av profiler:
 - **Springprofiler** som används för att aktivera olika springkomponenter i runtime och aktiveras vid körning med -Dspring.profiles.active=xxx,yyy
  
 #Mavenprofiler
-integrationstester för webcert REST endpoints kan aktiveras genom att aktivera profilen integration-test
+Integrationstester för webcert REST endpoints kan aktiveras genom att aktivera profilen integration-test
 
     /web> mvn verify -Pintegration-test
 
 Om man sitter och utvecklar just ett integrationstest och kör dom ofta, kan man skippa just enhetstesterna med:
 
     /web> mvn verify -Pintegration-test -DskipTests=true
-
+ 
 #Springprofiler
 Webcert kan köras från Maven i en Jetty-container genom att gå till mappen _/web_ och köra:
 
