@@ -10,6 +10,10 @@ Integrationstester för webcert REST endpoints kan aktiveras genom att aktivera 
 Om man sitter och utvecklar just ett integrationstest och kör dom ofta, kan man skippa just enhetstesterna med:
 
     /web> mvn verify -Pintegration-test -DskipTests=true
+
+För att ytterliggare snabba ut kan man även instruera failsafe att endast köra enstaka test ex:
+    
+    /web> mvn verify -Pintegration-test -Dit.test=FmbAPIControllerIT
  
 #Springprofiler
 Webcert kan köras från Maven i en Jetty-container genom att gå till mappen _/web_ och köra:
