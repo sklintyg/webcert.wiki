@@ -56,8 +56,10 @@ Koden är uppdelad efter feature, och i roten återfinns
 
 * `messages.js` Innehåller generella resourcekeys som används i hela applikationen och för alla intygstyper.
 * `module.js` Definition av modulen.
-* `module-deps.json` Definerar all runtime dependencies som modulen har.
+* `module-deps.json` (genererad fil) Definerar all runtime dependencies som modulen har.
 * `templates.js` (genererad fil) Innehåller templateCache entries för alla .html templates som finns under features ktalogerna.
+
+De genererade filerna ligger inte under src utan genereras under target. I jar-filen som skapas av mavenbygget slås src och target mapparna samman och filstrukturen blir som ovan.
 
 ###intygsmoduler
 Syftet med modulsystemet och dess intygsmoduler är att "host-applikationer" som Mina Intyg, Webcert och Intygstjänsten inte skall ha kännedom om intygsspecifik information - och all kod (både back/frontend) som hanterar ett visst intyg ligger samlat i respektive modul i intygstypsrepot. Detta för att fortlöpande kunna lägga till och förändra intygstyper utan att för den skull behöva förändra webcert. Alla intygsmoduler realiserar därför funktionaliteten som krävs för att visa, skapa och editera utkast av intygstypen. Se även under [intygstypers wiki](https://github.com/sklintyg/intygstyper/wiki/Intygstyper---modulsystem) för vidare förklaring.
@@ -75,13 +77,15 @@ Motsvarande finns en **/minaintyg** katalog enligt samma mönster som hanterar v
 Fil | Innehåll
 ---|---------
 /css/                   | innehåller en fil med modulspecifik css tillägg och overrides
-module-deps.json       | json som listar alla ingående dependencies (js) som modulen innehåller
+module-deps.json       | (genererad fil) json som listar alla ingående dependencies (js) som modulen innehåller
 module.js              | Angular module definition av intygsmodulen
 template.js            | (genererad fil)  templateCache entries för alla vy-templates som finns i modulen.
 views/                 |rotkatalog för alla resurser i modulen, grupperade per feature
 views/intyg            |resurser som möjliggör visning av intyg
 views/utkast           |resurser som möjliggör skapande och editering av utkast
- 
+
+Som i common skapas även här de genererade filerna under target och hamnar i jar-filen enligt filstrukturen ovan.
+
 Vid lokal utveckling är det praktiskt att serva o-minifierade/ej sammanslagna resurser för att underlätta debugging mm. Valet av laddningstyp styrs av [feature](#Features) `jsMinified` men kan även styras av env flaggan `webcert.useMinifiedJavaScript` när man startar tex
 
 `webcert/web> mvn jetty:run -Dwebcert.useMinifiedJavaScript=true`
