@@ -8,6 +8,7 @@ Webcert innehåller en rad stubbar som simulerar externa tjänster som Webcert n
 |Intygstjänsten|wc-it-stub|Webcert|
 |Försäkringskassan|wc-fk-stub|Webcert|
 |Mail|wc-mail-stub|Webcert|
+|FMB|wc-fmb-stub|Webcert|
 |Loggtjänsten (PDL-loggning)|wc-loggtjanst-stub|Log-sender|
 |Status update (VAS)|wc-notificationsender-stub|Notification-sender|
 |Simulera mottagning av FK| it-fk-stub| Intygstjänsten/Webcert|
