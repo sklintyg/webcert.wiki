@@ -2,6 +2,7 @@
 * [Profiler](Profiler)
 * [Stubbar](Stubbar)
 * [Testbarhets-APIer](Testbarhets-APIer)
+* [Swagger](Swagger)
 * [Frontend arkitektur](Frontend-arkitektur)
     * [Webjars](Webjars)    
     * [Modeller](Modeller)
