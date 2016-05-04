@@ -14,9 +14,9 @@ OBS! För att kunna testa endpoints måste man logga in i samma webbläsare för
 
 1. Lägg till @Api på klassnivå, t.ex:
 
-    @Path("/fmb")
-    @Api(value = "fmb", description = "REST API för Försäkringsmedicinskt beslutsstöd", produces =   MediaType.APPLICATION_JSON)
-    public class FmbApiController extends AbstractApiController {
+        @Path("/fmb")
+        @Api(value = "fmb", description = "REST API för Försäkringsmedicinskt beslutsstöd", produces =   MediaType.APPLICATION_JSON)
+        public class FmbApiController extends AbstractApiController {
 
 2. Om det är en helt nytt java-paket under _se.inera.intyg.webcert.web.web.controller_ så behöver man lägga till ett nytt entry i _swagger-api-context.xml_:
 
