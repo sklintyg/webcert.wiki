@@ -1,6 +1,6 @@
 I webcert finns koncepten [roller och previlegier](Roller-och-previlegier) för att styra om en viss användare har tillgång till viss funktionalitet. 
 
-För att på motsvarande sätt - men på systemnivå - kunna styra aktivering av funktionalitet finns begreppet *feature*. Ett exempel på en feature är `KOPIERA_INTYG` som alltså definerar om den funktionaliteten skall vara tillgänglig för _någon_ användare över huvud taget - oavsett om användaren uppfyller roll och previligiekrav. Ett användningfall för feature-featuren är att tex tillfälligt kunna aktivera/stänga av redan utvecklad funktionalitet i en viss release.
+För att på motsvarande sätt - men på systemnivå - kunna styra aktivering av funktionalitet finns begreppet *feature*. Ett exempel på en feature är `FORNYA_INTYG` som alltså definerar om den funktionaliteten skall vara tillgänglig för _någon_ användare över huvud taget - oavsett om användaren uppfyller roll och previligiekrav. Ett användningfall för feature-featuren är att tex tillfälligt kunna aktivera/stänga av redan utvecklad funktionalitet i en viss release.
 
 Featurekonfigurationen är en del av den UserModel som laddas vid uppstart av applikationen och kan tex se ut enligt följande:
 ```JSON
